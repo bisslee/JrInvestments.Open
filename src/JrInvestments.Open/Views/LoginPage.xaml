@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="JrInvestments.Open.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:converters="clr-namespace:JrInvestments.Open.Converters"
+    xmlns:ios="clr-namespace:Microsoft.Maui.Controls.PlatformConfiguration.iOSSpecific;assembly=Microsoft.Maui.Controls"
+    xmlns:vm="clr-namespace:JrInvestments.Open.ViewModels"
+    ios:Page.UseSafeArea="False"
+    x:DataType="vm:LoginViewModel"
+    BackgroundColor="Black"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!--  Converter para verificar se string não é nula/vazia  -->
+            <converters:IsStringNotNullOrEmptyConverter x:Key="IsStringNotNullOrEmptyConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <!--  Grid principal com ZIndex para camadas  -->
+    <Grid>
+
+        <!--  Camada 1: Imagem de fundo full-bleed  -->
+        <Image
+            Grid.Row="0"
+            Grid.Column="0"
+            Aspect="AspectFill"
+            Source="background.jpg"
+            ZIndex="0" />
+
+        <!--  Camada 2: Overlay escuro para contraste  -->
+        <BoxView
+            Grid.Row="0"
+            Grid.Column="0"
+            ZIndex="1"
+            Color="#80000000" />
+
+        <!--  Camada 3: Conteúdo principal  -->
+        <VerticalStackLayout
+            Grid.Row="0"
+            Grid.Column="0"
+            Padding="40,0"
+            HorizontalOptions="Center"
+            Spacing="30"
+            VerticalOptions="Center"
+            ZIndex="2">
+
+            <!--  Logo Biss  -->
+            <Image
+                Source="logo_biss.png"
+                HeightRequest="120"
+                WidthRequest="300"
+                Aspect="AspectFit"
+                Margin="0,0,0,30"
+                HorizontalOptions="Center" />
+            
+            <!--  Título Jr Investments Open  -->
+            <Label
+                Margin="0,0,0,30"
+                FontAttributes="Bold"
+                FontSize="32"
+                HorizontalOptions="Center"
+                Text="Jr Investments Open"
+                TextColor="White" />
+
+            <!--  Estado: Botão de Login  -->
+            <Button
+                BackgroundColor="#4285F4"
+                Command="{Binding LoginCommand}"
+                CornerRadius="28"
+                FontAttributes="Bold"
+                FontSize="16"
+                HeightRequest="56"
+                HorizontalOptions="Center"
+                IsVisible="{Binding ShowLoginButton}"
+                Shadow="{Shadow Brush=Black,
+                                Offset='0,4',
+                                Radius=8,
+                                Opacity=0.3}"
+                Text="LOGIN COM GOOGLE"
+                TextColor="White"
+                WidthRequest="300" />
+
+            <!--  Estado: Loading  -->
+            <ActivityIndicator
+                HeightRequest="50"
+                HorizontalOptions="Center"
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                WidthRequest="50"
+                Color="White" />
+
+            <!--  Estado: Informações do usuário  -->
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                IsVisible="{Binding ShowUserInfo}"
+                Spacing="20">
+
+                <Frame
+                    Padding="30"
+                    BackgroundColor="#40FFFFFF"
+                    BorderColor="Transparent"
+                    CornerRadius="20"
+                    HasShadow="True">
+                    <VerticalStackLayout Spacing="12">
+                        <Label
+                            FontSize="14"
+                            HorizontalOptions="Center"
+                            Text="✓ Autenticado como:"
+                            TextColor="#E0E0E0" />
+
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            HorizontalOptions="Center"
+                            Text="{Binding UserEmail}"
+                            TextColor="White" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Button
+                    BackgroundColor="#F44336"
+                    Command="{Binding LogoutCommand}"
+                    CornerRadius="24"
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    HeightRequest="48"
+                    HorizontalOptions="Center"
+                    Text="SAIR"
+                    TextColor="White"
+                    WidthRequest="180" />
+
+            </VerticalStackLayout>
+
+            <!--  Mensagem de erro  -->
+            <Frame
+                Margin="20,10,20,0"
+                Padding="20,12"
+                BackgroundColor="#40000000"
+                BorderColor="#FF5252"
+                CornerRadius="12"
+                HorizontalOptions="Center"
+                IsVisible="{Binding ErrorMessage, Converter={StaticResource IsStringNotNullOrEmptyConverter}}">
+                <Label
+                    FontAttributes="Bold"
+                    FontSize="14"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"
+                    Text="{Binding ErrorMessage}"
+                    TextColor="#FF5252" />
+            </Frame>
+
+        </VerticalStackLayout>
+        
+        <!--  Rodapé com versão  -->
+        <Label
+            Grid.Row="0"
+            Grid.Column="0"
+            Padding="0,0,0,20"
+            FontSize="11"
+            HorizontalOptions="Center"
+            Opacity="0.7"
+            Text="Jr Investments Open v1.0.0"
+            TextColor="White"
+            VerticalOptions="End"
+            ZIndex="3" />
+
+    </Grid>
+
+</ContentPage>

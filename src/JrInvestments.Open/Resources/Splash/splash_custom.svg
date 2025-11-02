@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" viewBox="0 0 456 456" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Fundo escuro -->
+    <rect width="456" height="456" fill="#1a1a2e"/>
+    
+    <!-- Logo placeholder - será substituído pela imagem -->
+    <circle cx="228" cy="200" r="80" fill="#4285F4"/>
+    
+    <!-- Texto Jr Investments Open -->
+    <text x="228" y="320" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="white" text-anchor="middle">
+        Jr Investments Open
+    </text>
+    
+    <!-- Versão -->
+    <text x="228" y="360" font-family="Arial, sans-serif" font-size="14" fill="#888888" text-anchor="middle">
+        v1.0.0
+    </text>
+</svg>

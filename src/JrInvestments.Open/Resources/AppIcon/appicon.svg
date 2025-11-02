@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" version="1.1" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+    <!-- Fundo azul corporativo -->
+    <rect width="456" height="456" fill="#4285F4" rx="80"/>
+    
+    <!-- Texto "JI" estilizado representando Jr Investments -->
+    <g fill="#FFFFFF">
+        <!-- Letra J -->
+        <path d="M 150 140 L 190 140 L 190 280 Q 190 320 160 320 Q 130 320 130 280 L 130 260 L 160 260 L 160 280 Q 160 290 170 290 Q 180 290 180 280 L 180 150 L 150 150 Z" />
+        
+        <!-- Letra I -->
+        <rect x="220" y="140" width="40" height="180" />
+        <rect x="210" y="140" width="60" height="30" />
+        <rect x="210" y="290" width="60" height="30" />
+    </g>
+    
+    <!-- Detalhe decorativo (linha inferior) -->
+    <rect x="100" y="350" width="256" height="8" fill="#FFFFFF" opacity="0.6" rx="4"/>
+</svg>
